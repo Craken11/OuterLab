@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="Images/Black_hole.png" type="image/png">
+    <link rel="stylesheet" href="Styles/site.css">
+    <title>Outer - Contact Us</title>
+</head>
+
+<body>
+    <div class="banner">
+        <header>
+            <a href="index.html">
+                <img class="outerLogo" src="Images/Black_hole.png" alt="Outer Logo">
+            </a>
+            <div class="outerTitleandSlogan">
+                <h1>Outer</h1>
+                <h2>Above Sky Limits</h2>
+            </div>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="contact_Us.html">Contact Us</a></li>
+                <li><a href="our_Team.html">Our Team</a></li>
+
+            </ul>
+        </nav>
+    </div>
+    <main>
+        <form>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" maxlength="50" size="30" placeholder="Enter your full name"
+                required><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" maxlength="50" size="30" placeholder="Enter your email"
+                required><br>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" maxlength="20" size="30" placeholder="Enter your phone number"
+                required><br>
+
+            <label for="reasonMessage">Reason for Contacting:</label>
+            <select id="reasonMessage" name="reasonMessage" required>
+                <option value="">Select a reason</option>
+                <option value="productInquiry">Product Inquiry</option>
+                <option value="technicalSupport">Technical Support</option>
+                <option value="feedback">Feedback</option>
+                <option value="other">Other</option>
+            </select><br>
+            <fieldset>
+                <legend>Preferred Contact Method:</legend>
+                <input type="radio" id="emailContact" name="contactMethod" value="email" required>
+                <label for="emailContact">Email</label>
+                <input type="radio" id="phoneContact" name="contactMethod" value="phone">
+                <label for="phoneContact">Phone</label><br>
+            </fieldset><br>
+            <fieldset>
+                <legend>Preferred Contact Time:</legend>
+                <input type="checkbox" id="morning" name="contactTime" value="morning">
+                <label for="morning">Morning (9 AM - 12 PM)</label><br><br>
+                <input type="checkbox" id="afternoon" name="contactTime" value="afternoon">
+                <label for="afternoon">Afternoon (12 PM - 5 PM)</label><br><br>
+                <input type="checkbox" id="evening" name="contactTime" value="evening">
+                <label for="evening">Evening (5 PM - 9 PM)</label><br><br>
+            </fieldset>
+
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" size="100" required></textarea>
+
+            <button type="submit">Send Email</button>
+            <button type="reset">Clear Form</button>
+        </form>
+    </main>
+    <footer>
+        <div>
+            <nav>
+                <ul>
+                    <li><a href="phones.html">Phones</a></li>
+                    <li><a href="laptops.html">Laptops</a></li>
+                    <li><a href="accessories.html">Accessories</a></li>
+                    <li><a href="contact_Us.html">Contact Us</a></li>
+                    <li><a href="about-us.html">About us</a></li>
+                    <li><a href="our_Team.html">Our Team</a></li>
+                    <li><a href="devices.html">Devices</a></li>
+                </ul>
+            </nav>
+            <address>
+                <p>123 Main Street<br>
+                    City, State 12345</p>
+                <a href="tel:(123)456-7890">Phone: (123) 456-7890</a><br>
+                <a href="mailto:info@outer.com">Email: info@outer.com</a>
+            </address>
+        </div>
+    </footer>
+</body>
+
+</html>

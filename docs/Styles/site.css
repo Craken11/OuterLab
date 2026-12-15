@@ -2,6 +2,9 @@
     --backgroundGradient: linear-gradient(to right, #574AE2, #222A68), linear-gradient(to left, #654597);
     --mainBorderThickness: 10px solid;
     --bannerBorder: 2px solid #000;
+    --transitionEffect: transform 0.3s ease-in-out;
+    --transform: scale(1.05);
+    --transitionBoxShadow: 0 0 2px 1px rgba(0, 140, 186, 0.5);
 }
 
 * {
@@ -10,7 +13,7 @@
 }
 
 body {
-    background: var(--backgroundGradient);
+    background-image: url("../Images/Spacial_Background.png");
     letter-spacing: 1.5px;
 }
 
@@ -35,50 +38,95 @@ main {
         text-align: center;
         padding: 20px;
         background-color: #222A68;
-        color: #ffffff;
+        color: #fff;
         display: flex;
         justify-content: center;
+        margin-block-start: 10px;
     }
+}
+
+img {
+        max-width: 100%;
+        height: auto;
+        display: block;
 }
 .card {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #ffffff;
+    background-color: #ffffffd6;
     color: #242323;
+    margin-inline: auto;
+    border-inline: 5px solid #574AE2;
+    border-block: 10px solid #574AE2;
+    max-width: 95%;
     padding: 20px;
-    margin: 20px auto;
-    /* max-width: cover; */
+    container: home-card / inline-size;
 
-    div {
-        .phone1 { /* nth child could posibly be used here */
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 5px;
-            width: 500px;
+    .planetImage {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 5px;
+        width: 100%;
+        margin: 0 0 1rem;
 
-            &:hover {
-                transform: scale(1.05);
-                transition: transform 0.3s ease-in-out;
-                box-shadow: 0 0 2px 1px rgba(0, 140, 186, 0.5);
-            }
-        }
-
-        .phone2 { /* nth child could posibly be used here */
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 5px;
-            width: 500px;
-            float: right;
-
-            &:hover {
-                transform: scale(1.05);
-                transition: transform 0.3s ease-in-out;
-                box-shadow: 0 0 2px 1px rgba(0, 140, 186, 0.5);
-            }
+        &:hover {
+            transform: var(--transform);
+            transition: var(--transitionEffect);
+            box-shadow: var(--transitionBoxShadow);
         }
     }
+
+    .technologyImage {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 5px;
+        width: 100%;
+        margin: 0;
+
+        &:hover {
+            transform: var(--transform);
+            transition: var(--transitionEffect);
+            box-shadow: var(--transitionBoxShadow);
+        }
+    }
+
+    .text {
+        /* text-align: end; */
+        margin: 20px 10px;
+    }
+
+    .firstParagraph {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    a {
+        color: #574AE2;
+    }
 }
+
+.deviceImageRow {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.deviceImageRow > .col-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.deviceImageRow img {
+    width: 100%;
+}
+
+.laptopImageRow img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
 
 .banner {
     display: flex;
@@ -88,7 +136,7 @@ main {
     border-block: var(--mainBorderThickness) #000;
     background-size: cover;
     background-repeat: no-repeat;
-    color: #f0f0f0;
+    color: #574AE2;
     border: var(--bannerBorder);
 
     header {
@@ -107,38 +155,40 @@ main {
             letter-spacing: 2px;
         }
 
-        a {
-            img.outerLogo {
-                inline-size: 100px;
-                margin-top: 5px;
-                margin-left: 10px;
-            }
+        a img.outerLogo {
+            inline-size: 100px;
+            margin-top: 5px;
+            margin-left: 10px;
         }
     }
 
-    nav {
-        ul {
-            display: flex;
-            gap: 24px;
-            padding-inline-start: 0;
-            padding-inline-end: 24px;
-            margin-block: 12px;
-            list-style-type: none;
-        }
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding-inline-start: 0;
+        padding-inline-end: 24px;
+        margin-block: 20px;
+        list-style-type: none;
     }
 }
 
+
 footer {
-    text-align: center;
+    width: 100%;
     background-color: #222A68;
     color: #f0f0f0;
     padding: 20px;
 
     &>div {
+        width: 100%;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        padding-inline-end: 300px;
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
     }
 
     address {
@@ -150,21 +200,113 @@ footer {
 
         ul {
             list-style-type: none;
-            padding-inline-start: 300px;
+            padding-inline-start: 0;
             margin-block: 0;
 
-            a {
-                &:hover {
-                    font-weight: bold;
-                }
+            a:hover {
+                font-weight: bold;
             }
+
         }
     }
+
 }
 
-@media screen and (max-width: 768px) {
-    &>div {
-        flex-direction: column;
+.testimonialVideo {
+        max-width: 100%;
+        height: auto;
+        display: block;
+}
+
+input,
+select,
+button {
+    font: inherit;
+    max-width: 50%;
+}
+
+form {
+    flex-direction: column;
+    align-items: center;
+    background-color: #ffffffd6;
+    color: #242323;
+    padding: 20px;
+    margin-inline: auto;
+    border-inline: 5px solid #574AE2;
+    border-block: 10px solid #574AE2;
+    margin-block-start: 20px;
+    margin-block-end: 20px;
+    display: grid;
+    gap: 1rem;
+    max-width: 85%;
+}
+
+fieldset {
+    border: 1px solid #2e0372;
+    border-radius: 6px;
+    padding: 2rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #2e0372;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #31026e;
+  box-shadow: 0 0 0 3px rgba(32, 1, 98, 0.354);
+}
+
+button[type="submit"],
+button[type="reset"] {
+  padding: 0.75rem 1.5rem;
+  background-color: #31026e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover,
+button[type="reset"]:hover {
+  background-color: #0052a3;
+}
+
+#message {
+    width: 100%;
+    max-width: 600px;
+    height: 200px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+table {
+    /* width: 100%; */
+    padding-top: 30px;
+    margin-bottom: 30px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #000000;
+}
+
+@media (min-width: 768px) {
+    div {
         gap: 16px;
         padding-block: 16px;
     }
@@ -180,41 +322,57 @@ footer {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        margin-inline: auto;
 
         nav {
             inline-size: 55vi;
+
             ul {
-            flex-direction: column;
-            gap: 8px;
-            text-align: center;
-        }
+                flex-direction: row;
+                gap: 8px;
+                justify-content: space-evenly;
+
+            }
         }
 
         header {
-            flex-direction: column;
             align-items: center;
             text-align: center;
-
-            .outerTitleandSlogan {
-                align-items: center;
-            }
         }
     }
-    
 
-    footer {
-        nav {
-            ul {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-                padding-inline-start: 0;
-            }
-        }
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-inline-start: 300px;
     }
 }
 
-    /* .pageLinks .threeLineOption {
+@container home-card (min-width: 892px) {
+    .card .planetImage {
+        float: left;
+        width: 40%;
+        max-width: 500px;
+        margin: 0 1rem 1rem 0;
+    }
+
+    .card .firstParagraph {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .card .text {
+        flex: 1;
+    }
+
+    .card .technologyImage {
+        flex: 0 0 40%;
+        width: 40%;
+    }
+}
+
+/* .pageLinks .threeLineOption {
     float: right;
     margin-right: 10px;
     width: 30px;
@@ -234,7 +392,7 @@ footer {
 
 Might be used useful in the future */
 
-    /* body {
+/* body {
     background-size: cover;
     background: linear-gradient(to left, #574AE2, #222A68, #654597);
 }
